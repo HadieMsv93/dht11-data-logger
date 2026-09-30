@@ -7,13 +7,11 @@ import esp8266_handler
 #declear WIFI, HTTP configurations
 
 #wifi configurations
-WIFI_SSID				= "RIMUS_TED"
-WIFI_PASSWORD			= "ZZZ09377976176ZZZ"
+WIFI_SSID				= "YOUR_SSID"
+WIFI_PASSWORD			= "YOUR_PASSWORD"
 
 #HTTP Connections and google sheet configurations
-HTTP_GoogleSheet_SCRIPT	= "https://script.google.com/macros/s/AKfycbwwXYU59gNC9HOZUUz4SDvXKVFOPjFPYQTAeiIzW2h57pWuKejUT4xRLnl5tU3zOjTgPw/exec"
-
-
+HTTP_GoogleSheet_SCRIPT	= "https://script.google.com/macros/YOUR_LINK"
 
 #do not be accessed WIFI parameters and google sheet secured link in main file
 def GoogleSheet_InitializeWiFi():

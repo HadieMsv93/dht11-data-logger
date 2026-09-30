@@ -4,20 +4,20 @@ import esp8266_handler
 #declear WIFI, HTTP, MQTT configurations
 
 #wifi configurations
-WIFI_SSID				= "RIMUS_TED"
-WIFI_PASSWORD			= "ZZZ09377976176ZZZ"
+WIFI_SSID				= "YOUR_SSID"
+WIFI_PASSWORD			= "YOUR_PASSWORD"
 
 
 #MQTT BROKER Configurations
 #adafruit feed = mqtt topic
 MQTT_BROKER				= "io.adafruit.com"
 MQTT_PORT				= 1883
-MQTT_Adafruit_UserName	= "Hadie_F"
-MQTT_Adafruit_Key		= "aio_iMnT047is73JCQ6FyzKpIPUWP9xw"
+MQTT_Adafruit_UserName	= "YOUR_USER"
+MQTT_Adafruit_Key		= "YOUR_KEY"
 MQTT_Adafruit_ClientID	= "ESP_DHT"
-MQTT_TOPIC_Temprature	= "https://io.adafruit.com/Hadie_F/feeds/temprature"
-MQTT_TOPIC_Humidity		= "https://io.adafruit.com/Hadie_F/feeds/humidity"
-MQTT_TOPIC_TimeStamp	= "https://io.adafruit.com/Hadie_F/feeds/timestamp"
+MQTT_TOPIC_Temprature	= "YOUR_LINK/temprature"
+MQTT_TOPIC_Humidity		= "YOUR_LINK/humidity"
+MQTT_TOPIC_TimeStamp	= "YOUR_LINK/timestamp"
 
 
 
