@@ -56,7 +56,7 @@ void USART1_IRQHandler(void)
 
 		//received data length
 		//up counting data bytes register od DMA channel
-		rx_data_length = dma_data_number_get(DMA1_CHANNEL5);
+		rx_data_length = ESP_RX_FULL_LENGTH - dma_data_number_get(DMA1_CHANNEL5);
 
 		//copy data to main buffer with calculated data length
 		memcpy(rx_main_buffer, rx_buffer, rx_data_length);
