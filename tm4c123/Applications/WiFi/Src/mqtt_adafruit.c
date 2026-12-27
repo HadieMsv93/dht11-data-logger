@@ -15,20 +15,20 @@
 //declear WIFI, HTTP, MQTT configurations
 
 //wifi configurations
-static const char * WIFI_SSID				= "YOUR_SSID";
-static const char * WIFI_PASSWORD			= "YOUR_PASSWORD";
+static const char * WIFI_SSID				= "RIMUS_TED";
+static const char * WIFI_PASSWORD			= "ZZZ09377976176ZZZ";
 
 
 //MQTT BROKER Configurations
 //adafruit feed = mqtt topic
 static const char * MQTT_BROKER				= "io.adafruit.com";
 static const int	MQTT_PORT				= 1883;
-static const char * MQTT_Adafruit_UserName	= "YOUR_USER";
-static const char * MQTT_Adafruit_Key		= "YOUR_KEY";
+static const char * MQTT_Adafruit_UserName	= "Hadie_F";
+static const char * MQTT_Adafruit_Key		= "aio_iMnT047is73JCQ6FyzKpIPUWP9xw";
 static const char * MQTT_Adafruit_ClientID	= "ESP_DHT";
-static const char * MQTT_TOPIC_Temprature	= "YOUR_LINK/temprature";
-static const char * MQTT_TOPIC_Humidity		= "YOUR_LINK/humidity";
-static const char * MQTT_TOPIC_TimeStamp	= "YOUR_LINK/timestamp";
+static const char * MQTT_TOPIC_Temprature	= "https://io.adafruit.com/Hadie_F/feeds/temprature";
+static const char * MQTT_TOPIC_Humidity		= "https://io.adafruit.com/Hadie_F/feeds/humidity";
+static const char * MQTT_TOPIC_TimeStamp	= "https://io.adafruit.com/Hadie_F/feeds/timestamp";
 
 
 

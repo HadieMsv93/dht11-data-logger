@@ -33,8 +33,9 @@
 #define TRUE  1
 #define FALSE 0
 
+#ifndef bool
 #define bool BYTE
-
+#endif
 
 static volatile DSTATUS Stat = STA_NOINIT;  /* Disk Status */
 uint16_t Timer1, Timer2; 		/* 1ms Timer Counters */
@@ -304,7 +305,7 @@ static bool SD_RxDataBlock(BYTE *buff, UINT len)
 //#if _USE_WRITE == 1
 static bool SD_TxDataBlock(const uint8_t *buff, BYTE token)
 {
-  uint8_t resp;
+  uint8_t resp = 0;
   uint8_t i = 0;
   /* wait SD ready */
   if (SD_ReadyWait() != 0xFF) return FALSE;

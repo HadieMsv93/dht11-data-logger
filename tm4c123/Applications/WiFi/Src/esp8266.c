@@ -99,12 +99,10 @@ static void UART0_Init(void)
 	//init system clock of gpio A, uart, dma
 	SysCtlPeripheralEnable(SYSCTL_PERIPH_GPIOA);
 	SysCtlPeripheralEnable(SYSCTL_PERIPH_UART0);
-	SysCtlPeripheralEnable(SYSCTL_PERIPH_UDMA);
 
 	//wait for peripheral clock is ready
 	while(!SysCtlPeripheralReady(SYSCTL_PERIPH_GPIOA));
 	while(!SysCtlPeripheralReady(SYSCTL_PERIPH_UART0));
-	while(!SysCtlPeripheralReady(SYSCTL_PERIPH_UDMA));
 
 	//set GPIOA1, GPIOA0 as ALTERNATIVE FUNCTION : USART_TX and USART_RX
 	GPIOPinConfigure(GPIO_PA0_U0RX);
@@ -122,11 +120,20 @@ static void UART0_Init(void)
 
 
 	//Initialize DMA
-	//Enable DMA
+	//enable DMA clock
+	SysCtlPeripheralEnable(SYSCTL_PERIPH_UDMA);
+	//wait for dma clock is ready
+	while(!SysCtlPeripheralReady(SYSCTL_PERIPH_UDMA));
+	//Enable DMA module
 	uDMAEnable();
+	//DMA configuration -> set 1024 aligned bytes as control structures table for DMA source and destination settings
+	//#pragma DATA_ALIGN(ucControlTable, 1024)
+	uint8_t ucControlTable[1024] __attribute__((aligned(1024)));
+	//set address of DMA structure table pointer
+	uDMAControlBaseSet(ucControlTable);
 	//set DMA transfer mode to basic : single shot, not continous mode
 	uDMAChannelAttributeDisable(UDMA_CH8_UART0RX, UDMA_ATTR_ALTSELECT);
-	uDMAChannelAttributeEnable(UDMA_CH8_UART0RX, UDMA_ATTR_USEBURST);
+	uDMAChannelAttributeEnable(UDMA_CH8_UART0RX, UDMA_ATTR_HIGH_PRIORITY);
 	//set data length, data size, increment source address and destination increment, use just a single buffer
 	//arbitration : DMA bus controlling : set bytes to check other devices that use DMA bus
 	uDMAChannelControlSet(	UDMA_CH8_UART0RX | UDMA_PRI_SELECT, 
@@ -134,6 +141,7 @@ static void UART0_Init(void)
 	
   	//set these functions when want to start transfering data
 	//set transfer parameters : DMA mode, source address, destination address, total beffer capacity
+	
 	//enable DMA USART RX channel
 
 	//enable UART RX DMA
@@ -150,7 +158,9 @@ static void UART0_Init(void)
 	UARTIntEnable(UART0_BASE, UART_INT_RT);
 	//enable genera interrupt
 	IntEnable(INT_UART0_TM4C123);
-	
+	//enable processor responding to interrupt
+	IntMasterEnable();
+
 	//enable UART0
 	UARTEnable(UART0_BASE);
 }

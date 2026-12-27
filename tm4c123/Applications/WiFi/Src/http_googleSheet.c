@@ -16,11 +16,12 @@
 //declear WIFI, HTTP configurations
 
 //wifi configurations
-static const char * WIFI_SSID				= "YOUR_SSID";
-static const char * WIFI_PASSWORD			= "YOUR_PASSWORD";
+static const char * WIFI_SSID				= "RIMUS_TED";
+static const char * WIFI_PASSWORD			= "ZZZ09377976176ZZZ";
 
 //HTTP Connections and google sheet configurations
-static const char * HTTP_GoogleSheet_SCRIPT	= "https://script.google.com/macros/YOUR_LINK";
+static const char * HTTP_GoogleSheet_SCRIPT	=
+		"https://script.google.com/macros/s/AKfycbwwXYU59gNC9HOZUUz4SDvXKVFOPjFPYQTAeiIzW2h57pWuKejUT4xRLnl5tU3zOjTgPw/exec";
 
 
 
