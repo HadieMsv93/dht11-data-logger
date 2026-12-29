@@ -20,6 +20,11 @@ ESP_Status = {
 class esp8266:
 
     def __init__(self, uart_id=0, uart_tx=0, uart_rx=1, uart_baudrate=115200):
+
+        self.uart_id = uart_id
+        self.uart_tx = uart_tx
+        self.uart_rx = uart_rx
+        self.uart_baudrate = uart_baudrate
         
         #DMA UART parameters
         self.rx_buffer 		= bytearray(ESP_RX_FULL_LENGTH)
@@ -29,13 +34,13 @@ class esp8266:
 
         #UART0
         #115200 baudrate, 1 bit stop, no parity, 8 bit data length 
-        self.uart = UART(uart_id, 
-                         baudrate=uart_baudrate, 
+        self.uart = UART(self.uart_id, 
+                         baudrate=self.uart_baudrate, 
                          bits=8, 
                          parity=None, 
                          stop=1, 
-                         tx=Pin(uart_tx), 
-                         rx=Pin(uart_rx), 
+                         tx=Pin(self.uart_tx), 
+                         rx=Pin(self.uart_rx), 
                          rxbuf=256
                         )
         #Set a DMA channel
