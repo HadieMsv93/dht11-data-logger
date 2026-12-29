@@ -4,26 +4,22 @@ import time
 
 
 #5 SEC
-ESP_TIMEOUT_DURATION	= 5000
-
+ESP_TIMEOUT_DURATION = 5000
 #Rx buffer size
-ESP_RX_FULL_LENGTH      = 512
-
+ESP_RX_FULL_LENGTH = 512
 #USART0 Data Register
-USART0_DR_ADDRS			= 0x40034000
-
-
+USART0_DR_ADDRS = 0x40034000
+#ESP STATUS
 ESP_Status = {
-    			"ESP_OK": 0, 
+                "ESP_OK": 0, 
                 "ESP_ERROR": 1,
                 "ESP_TIMEOUT": 3
-            }
-
+                    }
 
 
 class esp8266:
 
-    def __init__(self):
+    def __init__(self, uart_id=0, uart_tx=0, uart_rx=1, uart_baudrate=115200):
         
         #DMA UART parameters
         self.rx_buffer 		= bytearray(ESP_RX_FULL_LENGTH)
@@ -32,12 +28,18 @@ class esp8266:
         self.rx_get_flag 	= 0
 
         #UART0
-        self.uart = UART(0)
+        #115200 baudrate, 1 bit stop, no parity, 8 bit data length 
+        self.uart = UART(uart_id, 
+                         baudrate=uart_baudrate, 
+                         bits=8, 
+                         parity=None, 
+                         stop=1, 
+                         tx=Pin(uart_tx), 
+                         rx=Pin(uart_rx), 
+                         rxbuf=256
+                        )
         #Set a DMA channel
         self.dma = DMA()
-        #USART0 configuration
-        #115200 baudrate, 1 bit stop, no parity, 8 bit data length 
-        self.uart.init(baudrate=115200,bits=8,parity=None,stop=1)
 
         #enable interrupt on RX UART IDLE
         self.uart.irq(handler=self.USART0_IRQHandler,trigger=self.uart.IRQ_RXIDLE,hard=True)
